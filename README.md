@@ -2,7 +2,7 @@
 
 **Yuanhongde Wang** · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · cs.GT · December 7, 2026
 
-![Zenodo deposit pending](https://img.shields.io/badge/Zenodo-pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24930288.svg)](https://doi.org/10.5281/zenodo.24930288)
 
 [Read the paper](paper/main.pdf) · [Build and verification record](BUILD_STATUS.txt) · [Citation metadata](CITATION.cff)
 
@@ -84,4 +84,4 @@ To regenerate the figure with Matplotlib, run `OPENBLAS_NUM_THREADS=1 python3 sc
 
 ## License and citation
 
-The manuscript and figure under `paper/` are © 2026 Yuanhongde Wang, licensed under [CC BY 4.0](paper/LICENSE). The implementation, formalization and verification code use the [MIT license](LICENSE). The preferred citation is the preprint in [CITATION.cff](CITATION.cff). Zenodo deposit metadata and the correspondence draft are local files. [Deposit metadata](.zenodo.json) · [Draft to Michal Feldman and Yael Nissan](docs/author_email_draft.md)
+The manuscript and figure under `paper/` are © 2026 Yuanhongde Wang, licensed under [CC BY 4.0](paper/LICENSE). The implementation, formalization and verification code use the [MIT license](LICENSE). The preferred citation is the preprint in [CITATION.cff](CITATION.cff) (Zenodo DOI: [`10.5281/zenodo.24930288`](https://doi.org/10.5281/zenodo.24930288)). Zenodo deposit metadata and the correspondence draft are local files. [Deposit metadata](.zenodo.json) · [Draft to Michal Feldman and Yael Nissan](docs/author_email_draft.md)

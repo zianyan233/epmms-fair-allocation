@@ -7,6 +7,8 @@ authors:
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
 date-released: 2026-12-07
+doi: "10.5281/zenodo.24930288"
+url: "https://doi.org/10.5281/zenodo.24930288"
 license:
   - MIT
   - CC-BY-4.0
@@ -19,4 +21,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.24930288"
+  url: "https://doi.org/10.5281/zenodo.24930288"
   notes: "Computer Science and Game Theory (cs.GT), preprint manuscript."
