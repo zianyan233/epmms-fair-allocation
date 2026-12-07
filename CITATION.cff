@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the metadata below."
+type: software
+title: "A Polynomial-Time 5/6-EPMMS Algorithm and Improved Simultaneous PMMS–EFX Guarantees"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+date-released: 2026-12-07
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "A Polynomial-Time 5/6-EPMMS Algorithm and Improved Simultaneous PMMS–EFX Guarantees"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  month: 12
+  notes: "Computer Science and Game Theory (cs.GT), preprint manuscript."

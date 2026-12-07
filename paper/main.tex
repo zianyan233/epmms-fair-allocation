@@ -1,0 +1,517 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Polynomial-Time 5/6-EPMMS Algorithm and Improved Simultaneous PMMS–EFX Guarantees},
+  pdfauthor={Yuanhongde Wang},pdfsubject={Computer Science and Game Theory (cs.GT)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\alpha_\beta}
+\raggedbottom
+\title{A Polynomial-Time 5/6-EPMMS Algorithm and\\
+Improved Simultaneous PMMS--EFX Guarantees}
+\author{Yuanhongde Wang\thanks{Generative AI assisted in developing and drafting the arguments,
+writing code, and preparing the Lean proofs. Lean checks the scalar inequalities. The allocation
+theorems have mathematical proofs below, and the finite optima have separate exact enumeration
+certificates.}\\[2pt]
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For indivisible goods with nonnegative additive values, we give a polynomial-time
+algorithm for a $5/6$-approximation to epistemic pairwise maximin share (EPMMS).
+It outputs one partition per agent certifying all of her comparisons. This improves
+the existence bound $2(\sqrt{2}-1)$ of Feldman and Nissan. Under a common ranking,
+we obtain $4/(2+3\beta)$-PMMS and $\beta$-EFX simultaneously for every
+$\beta\in[14/15,1]$. The point $(80/97,19/20)$ strictly improves both coordinates
+of their simultaneous guarantee. The algorithm uses the value of a rival's least
+good to decide when to draw an envy edge. This controls the last addition to a
+rival bundle and the last bundle exchange by its observer. In the opposite direction,
+a three-agent instance on 13 strictly commonly ranked goods has optimal PMMS
+factor $333691/334720$, as certified over all $3^{13}$ allocations.
+\end{abstract}
+
+\section{Pairwise guarantees and their epistemic relaxation}
+
+Suppose two agents pool the goods they received. How much value could one of
+them secure by dividing the pool into two parts and letting the other choose
+first? For an agent $i$ with nonnegative additive valuation $v_i$ and a set $U$
+of goods, this value is
+\[
+  \mu_i(U)=\max_{D\subseteq U}\min\{v_i(D),v_i(U\setminus D)\}.
+\]
+There are $n\ge1$ agents and $m\ge0$ goods. An allocation $X$ is a labeled partition
+of all goods, possibly with empty parts. For factors in $[0,1]$, the two tests
+in this paper are
+\begin{align*}
+  v_i(X_i)&\ge\alpha\mu_i(X_i\cup X_j) &&\text{for every }j\ne i
+       &&(\alpha\text{-PMMS}),\\
+  v_i(X_i)&\ge\beta v_i(X_j\setminus\{h\}) &&\text{for every }j\ne i,\ h\in X_j
+       &&(\beta\text{-EFX}).
+\end{align*}
+Both tests apply to every agent. EFX denotes envy-freeness up to any good,
+including a good worth zero to the observer. A zero share imposes no restriction.
+
+For an \emph{epistemic} guarantee, each $i$ supplies a partition $Y^i$ with
+$Y^i_i=X_i$. The same $Y^i$ must pass the relevant tests for all of $i$'s rivals.
+Different agents may group the remaining goods differently. We prove simultaneous
+epistemic PMMS and epistemic EFX (EEFX) using a single partition per agent for both tests.
+
+\begin{theorem}[General additive goods]\label{thm:general}
+There is a polynomial-time algorithm that returns a $5/6$-EPMMS and
+$14/15$-EEFX allocation together with its witnessing partitions.
+\end{theorem}
+
+Feldman, Fiat, Nissan and Ponitka obtained $4/5$-EPMMS by reducing to an
+instance in which agents rank the goods in the same order~\cite{FFNP}.
+Feldman and Nissan proved existence at $2(\sqrt{2}-1)\approx0.8284$ using a
+lone-divider argument. Their six-good example makes its no-regret lemma
+tight~\cite[Theorems 3.1 and 3.2]{FN}. Theorem~\ref{thm:general} exceeds this
+factor since $(17/12)^2-2=1/144$, whence $\sqrt{2}<17/12$.
+
+\begin{theorem}[Identical rankings]\label{thm:ordered}
+Suppose one ordering of the goods is weakly decreasing in value for every
+agent. For each $14/15\le\beta\le1$, an allocation simultaneously satisfying
+$\A$-PMMS and $\beta$-EFX can be computed in polynomial time, where
+\[
+                   \A=\frac{4}{2+3\beta}.
+\]
+\end{theorem}
+
+The factors specify achievable guarantees. At $\beta=1$ the algorithm
+recovers the $4/5$ guarantee with exact EFX. At $\beta=14/15$ it attains
+$5/6$-PMMS. To see where the trade-off improves both coordinates, write
+\[
+   \alpha_*=(16-2\sqrt{19})/9,\qquad \beta_*=(2\sqrt{19}-4)/5
+\]
+for the pair of Feldman and Nissan~\cite[Theorem 4.1]{FN},
+approximately $(0.8091,0.9436)$. The bounds
+$13/3<\sqrt{19}<35/8$ give $\alpha_*<80/97$ and $14/15<\beta_*<19/20$.
+Choosing $\beta=19/20$ gives precisely $80/97$-PMMS. Moreover, for every
+$\beta\in[\beta_*,1)$ the earlier curve gives $4/(4+\beta)$, and
+$2+3\beta<4+\beta$, as shown in Figure~\ref{fig:tradeoff}.
+Section~\ref{sec:transfer} transfers the entire curve to the
+two epistemic tests. Polynomial time here counts arithmetic and comparison
+operations. For binary rational input and rational $\beta$, the bit complexity
+is polynomial as well.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.88\linewidth]{figures/tradeoff.pdf}
+\caption{Achievable simultaneous factors under a common ranking. Starting at
+the square $(\beta_*,\alpha_*)$, the dotted segments show the increases in EFX
+and PMMS at $\beta=19/20$. Both curves meet at exact EFX.}\label{fig:tradeoff}
+\end{figure}
+
+\section{An envy graph with bundle-dependent thresholds}\label{sec:algorithm}
+
+In an ordinary envy graph an agent points to bundles she values more than her
+own. Rotating a directed cycle reallocates its bundles so each participant gains
+value~\cite{LMMS}. For approximate EFX, it suffices to append the next good
+to a bundle worth at most $1/\beta$ times every observer's own value.
+The difficulty is to control the two-way share after this insertion and after
+later exchanges. We distinguish bundles whose value is concentrated in one or
+two goods by looking at the least item as a fraction of the total.
+
+\paragraph{Initial bundles.}
+Use the initialization of Feldman and Nissan~\cite[Lemma 4.1]{FN}. With one
+agent give her everything. Otherwise write $g_1,\ldots,g_{m'}$ in common order,
+padding the end with zeros so $m'=\max(m,2n+1)$. If an order is needed, sorting
+the vectors of singleton values in decreasing lexicographic order recovers a
+common order whenever one exists. For $0\le k<n$, take $k$ singletons
+$\{g_1\},\ldots,\{g_k\}$ and $n-k$ pairs
+\[
+       P^k_j=\{g_{k+j},g_{2n-k+1-j}\}\qquad(1\le j\le n-k).
+\]
+Let $R_k$ be the agents who value every $P^k_j$ at least as highly as $g_{k+1}$.
+Choose the least $k$ with $|R_k|\ge n-k$. At $k=n-1$ everyone is eligible.
+Put $t=g_{2n-k+1}$, the first unassigned good. If $k=0$, assign the pairs in
+any order. Otherwise choose the $k$ singleton recipients among agents with
+$v_i(g_k)\ge2v_i(t)$, including everyone outside $R_k$, and assign the pairs
+arbitrarily to the rest.
+
+This choice is possible. At least $k$ agents failed the test for $R_{k-1}$.
+For each, $g_k$ is worth more than a failed pair, whose two goods both weakly
+precede $t$. Every agent outside $R_k$ also qualifies, since she values $g_k$
+at least as much as $g_{k+1}$ and the latter above a failed pair.
+Every agent now has at least $2v_i(t)$, by the singleton test or by holding two
+earlier goods. Her own value also covers her value for the largest item in any
+initial pair, by rank or eligibility. This gives EFX at initialization.
+
+\paragraph{Inserting the remaining goods.}
+For observer $i$, let $c=v_i(C)$ and let $a$ be the value of a least good in
+$C$. Define the threshold
+\begin{equation}\label{eq:threshold}
+ T_i(C)=\max\!\left\{\beta c,\ \min\!\left(c,\frac57(c+a)\right)\right\},
+ \qquad T_i(\varnothing)=0 .
+\end{equation}
+The coefficient $5/7$ comes from the half-total bound. To give an observer of
+own value $u$ a $5/6$ guarantee, it suffices to keep the enlarged rival's
+value at most $7u/5$. The next good is worth at most $a$, so $u\ge5(c+a)/7$
+would suffice. Capping this test at $c$ preserves strict improvement on every
+rotation. The proof below treats the bundles where this cap binds.
+For each unassigned good in order, perform the following operations.
+\begin{enumerate}
+\item Draw $i\to j$ when $v_i(X_i)<T_i(X_j)$. While a directed cycle exists,
+give each participant the bundle of her successor and recompute the graph.
+\item Choose a vertex with no incoming edge and append the good to its bundle.
+\end{enumerate}
+After the final insertion delete the padding. Its removal preserves values of
+all cuts, since cuts extend and restrict at the same values. All EFX tests
+for the retained goods survive.
+
+\begin{lemma}\label{lem:invariant}
+Each observer's own value is nondecreasing. The partial allocation remains
+$\beta$-EFX, and immediately before the insertion of any good $h$, each $i$
+holds at least $2v_i(h)$. There are at most $n(n-1)$ cycle rotations per insertion.
+\end{lemma}
+\begin{proof}
+Since $\beta c\le T_i(C)\le c$, a rotation strictly improves each participant's
+value. The family of bundles is merely permuted. All previous EFX tests remain
+valid, and comparing with one's former bundle is harmless by monotonicity.
+At a source every observer has own value at least $\beta c$, including the
+source owner. Deleting any good from the enlarged bundle leaves value at most
+$c$, since the appended good is a least good. All other comparisons persist.
+The $2v_i(h)$ bound follows from initialization and the common order.
+
+Between insertions, count ordered pairs consisting of an observer and a
+\emph{bundle} whose threshold exceeds her own value. This integer is at most
+$n(n-1)$. No new pair enters this count on rotation, and each participant drops
+at least the bundle she receives. Thus the loop terminates, after which the
+acyclic graph has a source. A scan of all bundles for each observer takes
+$O(n(m'+n))$ operations, including finding a cycle or a source. Together with
+the $O(n^3)$ initialization, this gives a direct bound of
+$O(n^3+m'n^3(m'+n))$ operations once the goods are ordered. The arithmetic
+uses sums of input items and constant-depth products and quotients, so
+intermediate bit lengths are polynomial for rational data.
+\end{proof}
+
+\section{The two-way share after the last exchange}
+
+Fix an observer and write $v$ and $\mu$ for her valuation and two-way share.
+For disjoint bundles $S,J$, with $w=v(S)$, the elementary bound
+$2\mu(S\cup J)\le w+v(J)$ is often enough. The two cut arguments below
+handle the cases in which the rival can be larger.
+
+\begin{lemma}[Adding own goods]\label{lem:add}
+Suppose $w\ge\alpha\mu(S\cup J)$. If a set $E$ disjoint from $S\cup J$ is
+added to $S$, then $w+v(E)\ge\alpha\mu(S\cup E\cup J)$.
+\end{lemma}
+\begin{proof}
+Restrict an optimal cut of the enlarged union by deleting $E$. Each side loses
+at most $v(E)$, so $\mu(S\cup E\cup J)\le\mu(S\cup J)+v(E)$. Use $\alpha\le1$.
+\end{proof}
+
+\begin{lemma}[A pair satisfying exact EFX]\label{lem:local}
+Let $d$ be the least item value in a nonempty $J$, and suppose $v(J)-d\le w$.
+If some good of $S$ is worth at least $v(J)-d$, or two distinct goods of $S$
+are each worth at least $d$, then $w\ge(5/6)\mu(S\cup J)$.
+\end{lemma}
+\begin{proof}
+This is the local cut argument underlying~\cite[Lemma 4.3]{FN}. Take an
+optimal cut with side values $P\le Q$. Assume $P>w$, so each side meets $J$.
+In the first case the side with the specified own good is worth at least
+$(v(J)-d)+d=v(J)$, leaving at most $w$ on the other side, a contradiction.
+
+In the second case $Q\ge3d$. Indeed, if $J$ has at least three goods, there
+are five distinct goods worth at least $d$ and one side receives at least
+three. If $J$ has exactly two goods they must be separated. The side with its
+least good must contain both specified goods of $S$, for omitting either would
+leave its value at most $d+w-d=w$. A singleton $J$ cannot meet both sides.
+Now $P+Q-d=w+v(J)-d\le2w$ and $Q-d\ge2Q/3$. Hence
+$2w\ge P+2Q/3\ge5P/3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordered}]
+By Lemma~\ref{lem:invariant} it remains to establish PMMS. Work before padding
+is removed. Fix final agents $i\ne j$ and follow the bundle $J=X_j$ through
+changes of ownership. Values below are $i$'s. Write $W=v(X_i)$.
+If $J$ is an original singleton, the side of a cut missing that good is worth
+at most $W$. If $J$ is an unchanged initial pair, its larger item is worth at
+most $W$ by initialization and monotonicity. The initial bundle contained in
+$X_i$ is disjoint from $J$. A singleton or an outer symmetric pair contains a
+good preceding the larger good of $J$. An inner pair has both goods preceding
+the smaller one. Lemma~\ref{lem:local} gives $5/6$ in each case.
+
+Otherwise let $h$ be the last good appended to $J$, set $g=v(h)$, and let
+$B=J\setminus\{h\}$ and $b=v(B)$. Write $u$ for $i$'s own value immediately
+before that insertion. The source condition, including the case that $i$ owned
+$B$, gives
+\begin{equation}\label{eq:source}
+       W\ge u,\qquad u\ge2g,\qquad u\ge T_i(B),\qquad
+       g\le\min_{e\in B}v(e).
+\end{equation}
+If $b=0$, then $v(J)=0$. For any bundle $C$ of positive value put
+\[
+ r_C=\frac{\min_{e\in C}v(e)}{v(C)},\qquad
+ s_C=\frac{T_i(C)}{v(C)}
+     =\max\{\beta,\min(1,\tfrac57(1+r_C))\}.
+\]
+When $r_B\le2/5$, we have $s_B\ge\tfrac57(1+r_B)$.
+Thus $v(J)\le(1+r_B)b\le7u/5$, and the half-total bound gives
+$\mu(X_i\cup J)\le6W/5$.
+
+Suppose henceforth $r_B>2/5$. Then $B$ has at most two goods and $s_B=1$.
+Consequently
+\begin{equation}\label{eq:heavy}
+                    b\le u,\qquad b+g\le3u/2 .
+\end{equation}
+If $i$ never rotates after this insertion, her pre-insertion bundle is
+contained in $X_i$. If it was a singleton, its good is worth $u\ge b$.
+Otherwise it contained two goods each worth at least $g$ by rank. In both
+cases $v(J)-g=b\le W$, so Lemma~\ref{lem:local} applies.
+
+If $i$ does rotate later, let $R$ be the bundle she receives in her last
+rotation, and write $w=v(R)$, $r=r_R$, $s=s_R$. Her own value just before
+that rotation was at least $u$ and strictly below $sw$ by the traversed
+edge. In particular $w>0$ and $u\le sw\le w$. The bundle $R$ is disjoint
+from $J$, since receiving the completed $J$ would leave it with $i$ at the
+end, contrary to $j\ne i$. All later
+changes to $R$ are additions, so Lemma~\ref{lem:add} reduces the comparison
+to $R,J$. Set $M=\mu(R\cup J)$.
+
+If $s=\beta$, then \eqref{eq:heavy} gives
+\[
+         2M\le w+b+g\le w+\tfrac32\beta w,
+         \qquad w\ge \A M.
+\]
+If $s>\beta$, the term $\min(1,\tfrac57(1+r))$ determines $s$. In this case
+\begin{equation}\label{eq:shape}
+       r>\tfrac75\beta-1\ge\tfrac{23}{75},
+       \qquad s\le\tfrac45+\tfrac r2 .
+\end{equation}
+For the second inequality compare $\tfrac57(1+r)$ with $\tfrac45+r/2$
+up to $r=2/5$, where they coincide. Beyond that point use $s\le1$.
+
+It remains to bound a cut with $M>w$. If $B$ is a singleton, its good and
+$h$ must lie on opposite sides, or one side is contained in $R$. The side
+containing $h$ must omit at least one good of $R$, since otherwise the
+other side has value $b\le w$. Hence
+\[
+       M\le(1-r)w+g\le(3/2-r)w<6w/5
+\]
+by \eqref{eq:source} and \eqref{eq:shape}. If $B$ is a pair, any two of the
+three goods in $J$ have total value at most $b\le w$. Both sides must meet $R$,
+since a side using only goods of $J$ would need all three to exceed $w$.
+One side uses at most one good of $J$, worth at most $b-g$ because each good
+of $B$ is worth at least $g$. This side contains at most $(1-r)w$ from $R$.
+Together with the bound on the total this gives
+\[
+     M\le(1-r)w+b-g,\qquad 2M\le w+b+g.
+\]
+Adding eliminates $g$. With $b\le sw$ and \eqref{eq:shape},
+\[
+           3M\le(2-r)w+2b\le(2-r+2s)w\le18w/5.
+\]
+Thus $w\ge5M/6$ in the shape-dependent case. Since $\A\le5/6$ throughout
+the stated interval, every pair satisfies the required bound.
+\end{proof}
+
+\section{Recovering the goods and the epistemic certificates}\label{sec:transfer}
+
+\begin{corollary}\label{cor:transfer}
+For additive valuations and $14/15\le\beta\le1$, a polynomial-time algorithm
+returns an allocation and partitions witnessing both $\A$-EPMMS and $\beta$-EEFX.
+\end{corollary}
+\begin{proof}
+Use the ordering reduction of Feldman et al.~\cite[Appendix E]{FFNP}.
+Sort each agent's row separately, breaking ties by original index. The $p$th
+position now has that agent's $p$th highest value. Run Theorem~\ref{thm:ordered}
+on the positions and call its output $Z$. For $p=1,\ldots,m$, let the owner of
+$p$ pick her favorite remaining actual good, with the same tie-breaking.
+Call the resulting allocation $X$.
+
+Fix $i$. At each of her turns up to position $k$, some good among her top $k$
+remains, since at most $k-1$ goods have been taken. Thus for every $k$ she
+receives at least $|Z_i\cap\{1,\ldots,k\}|$ goods among her top $k$.
+Sorting $X_i$ and $Z_i$ by her order therefore matches each own position to an
+actual good of at least its value. Subtracting the two prefix counts from $k$
+gives the reverse comparison for the complements. Match these complements in
+sorted order, so that every outside position is replaced by an actual good of
+at most its value. For $j\ne i$ group the replacements of $Z_j$ into $Y^i_j$,
+and set $Y^i_i=X_i$. The construction is a bijection of the goods.
+
+Write $\delta$ for the increase in $i$'s own total under the matching.
+Transport any cut of $X_i\cup Y^i_j$ back to the positions. Outside goods
+can only gain value in this direction, and each side loses at most $\delta$
+from own goods. The actual share is thus at most the ordered share plus
+$\delta$. The increase in own value covers $\A\delta$ because $\A\le1$.
+For EFX, delete corresponding goods from the rival bundles. The remaining
+rival value can only decrease in passing from positions to actual goods.
+This proves both tests for every $j$ with the same $Y^i$. Sorting and
+matching take polynomial time, and the output contains $nm$ good entries
+across the $n$ certificates. Taking $\beta=14/15$ proves Theorem~\ref{thm:general}.
+\end{proof}
+
+\paragraph{A five-good example.}
+Call the goods $a,b,c,d,e$. In this order the rows are $(1,2,8,9,5)$,
+$(1,10,4,6,2)$, and $(2,10,4,6,3)$. At $\beta=14/15$ the implementation
+returns the position bundles $\{1\},\{2,5\},\{3,4\}$. The picks give the
+actual allocation $(\{d\},\{a,b\},\{c,e\})$. Agent 3 receives value $7$.
+Against agent 2 her share is $9$, attained by the cut
+$\{b\}\mid\{a,c,e\}$ of values $10$ and $9$. Yet her certificate is
+$(\{b\},\{a,d\},\{c,e\})$. Against the first part her share is $7$, and
+against the second it is also $7$. After any deletion the two rivals
+have value at most $0$ and $6$, respectively. This illustrates why the
+matching of the complement matters even after the picks have been fixed.
+
+\section{A strict common ranking with no exact PMMS allocation}\label{sec:upper}
+
+For a fixed profile define the score of $X$ as the largest $\rho\in[0,1]$
+for which $X$ is $\rho$-PMMS. The optimum is the maximum score over all
+complete labeled allocations. A small optimum gives an upper bound for the
+whole class containing that profile.
+
+\begin{theorem}\label{thm:counter}
+For the three-agent profile in Table~\ref{tab:instance}, all agents rank
+the 13 goods in the same strict order. Its optimal PMMS factor is
+$333691/334720$. Exactly one labeled allocation attains it.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Values for Theorem~\ref{thm:counter}. Read each row from left
+to right, continuing in the second block.}\label{tab:instance}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Good &1&2&3&4&5&6&7\\ \midrule
+Agent 1 &138661&125675&119176&97518&88820&87768&87761\\
+Agent 2 &131921&129821&117678&107638&102384&86539&86532\\
+Agent 3 &135791&129484&113676&108412&99995&85280&85273\\ \midrule
+Good &8&9&10&11&12&13&\\ \midrule
+Agent 1 &87754&87747&40090&19516&10817&8699&\\
+Agent 2 &86525&86518&42225&11086&9007&2124&\\
+Agent 3 &85266&85259&40004&15779&13662&2117&\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof by exact enumeration]
+The rows decrease strictly. Index a subset by a mask whose bit $p-1$ represents
+good $p$, and precompute $V_i(U)=\sum_{p\in U}v_i(p)$ for each agent and mask.
+For nonempty $U$, fix its least-indexed good $e$ on the second side of a cut and
+compute
+\[
+   H_i(U)=\max_{D\subseteq U\setminus\{e\}}
+          \min\{V_i(D), V_i(U)-V_i(D)\},\qquad H_i(\varnothing)=0 .
+\]
+Swapping cut sides proves $H_i(U)=\mu_i(U)$. For each $A\subseteq G$, where $G$
+is the full set, enumerate all $B\subseteq G\setminus A$ including the empty
+set, and take $C=G\setminus(A\cup B)$. The score of $(A,B,C)$ is the minimum of
+one and all six directed ratios $V_i(X_i)/H_i(X_i\cup X_j)$ with positive
+denominator. The two subset loops assign each good to exactly one of three
+agents, so they visit each labeled allocation exactly once.
+
+The integer enumeration in \texttt{scripts/verify\_instances.cpp} visits
+$1{,}594{,}323$ allocations. One has score $333691/334720$ and all others have
+smaller score. The maximizing masks in agent order are $(3457,4166,568)$, or
+\[
+      \bigl(\{1,8,9,11,12\},\ \{2,3,7,13\},\ \{4,5,6,10\}\bigr).
+\]
+The following values give its six comparisons. Each column labeled $j$ is
+the two-way share computed with rival $j$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Observer & Own value & $j=1$ & $j=2$ & $j=3$\\ \midrule
+1 &344495& --- &342391&326066\\
+2 &336155&327195& --- &336162\\
+3 &333691&334720&330557& --- \\ \bottomrule
+\end{tabular}
+\end{center}
+For the binding pair $(3,1)$ the cut $\{1,5,6,12\}\mid\{4,8,9,10,11\}$
+has values $334728$ and $334720$. The computation of $H_3$ checks the upper
+bound for that share over every cut. All score comparisons use cross-products
+of integers. Each row sum is below $10^7$, so signed 64-bit products suffice.
+\end{proof}
+
+The 15-good construction of Feldman and Nissan proves that a common strict
+ranking can preclude exact PMMS~\cite[Theorem 5.1]{FN}. Running the same
+optimizer on their matrix gives $31873/31874$. The 13-good instance therefore
+increases the gap below one from $1/31874$ to $1029/334720$. The obstruction
+concerns the actual bundles. All three-agent additive instances admit exact
+EPMMS~\cite{FFNP}.
+
+\paragraph{Other finite optima.}
+Table~\ref{tab:replays} gives all five three-agent enumerations. The 12-good
+example uses fewer goods still. The unrestricted nine-good profile improves
+the ratio of G\"olz's three-agent example~\cite{Golz}. The six-agent, two-type
+upper bound $(\sqrt{79}-5)/4$ of Feldman and Nissan remains smaller.
+The ordered search used shifts of a commonly ranked subset followed by
+perturbations of valuation rows, with starting profiles from
+G\"olz~\cite{Golz} and Bei et al.~\cite{Bei}. The fixed integer profiles and
+exact optimizations suffice to reproduce the bounds.
+
+\begin{table}[ht]
+\centering
+\caption{Exact scores over labeled allocations, with ties counted before
+any symmetry reduction.}\label{tab:replays}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Profile & Goods & Allocations & Optimum & Maximizers\\ \midrule
+Feldman--Nissan, ordered & 15 & 14,348,907 & $31873/31874$ & 4\\
+Ordered & 12 & 531,441 & $168158/168653$ & 2\\
+Ordered (Table~\ref{tab:instance}) & 13 & 1,594,323 & $333691/334720$ & 1\\
+Shifted seed, ordered & 13 & 1,594,323 & $479/480$ & 12\\
+Unrestricted & 9 & 19,683 & $87151/88293$ & 1\\ \bottomrule
+\end{tabular}
+\end{table}
+
+For the shifted seed, use G\"olz's nine-good $78/79$ profile in its original
+column order. In rows $1,2,3$ take bases $q=41,68,86$, respectively. Add $q$ to
+goods $1,3,6,7,9$ in the row and multiply the nine entries by ten. Append four
+goods of values $10q$ through $10q+3$. Sorting columns once by the first row
+puts all three rows in decreasing order.
+
+\section{Verification and open questions}
+
+The executable ordered algorithm and picking sequence are in
+\texttt{scripts/ordered\_algorithm.py}. An independent subset-sum test checks
+both fairness inequalities on 4,390 ordered profiles (three agents, six goods
+with values in $\{0,1,2\}$, or four agents, seven goods with values in
+$\{0,1\}$, up to row permutations). Another 600 seeded general profiles
+exercise the actual allocations and their certificates at $14/15$, $19/20$
+and $1$. The Lean development proves the threshold estimates,
+cut inequalities, exchange bounds, transfer inequality and exact factor
+comparisons used above.
+
+A separate finite search takes positive inventories of three good types with
+total size from 6 through 10. The allowed valuation rows are the six
+permutations of $(1,2,4)$ and the four rows $(9,4,10),(4,9,10),(8,7,10)$
+and $(7,3,10)$. For each of the 110 inventories the search enumerates
+valuation multisets and assigns bundle count vectors, checking both directed
+share tests against every previously fixed bundle. Agents with equal rows can
+receive vectors in sorted order. A previously found allocation may be reused
+after checking its pairs under the new rows. Every one of the $24{,}200$
+three-agent and $78{,}650$ four-agent cases has an exact PMMS allocation.
+
+Finally, the suite replays the six-agent bound of~\cite[Theorem 5.2]{FN} in
+$\mathbb{Q}(\sqrt{79})$. Put $t=(\sqrt{79}-5)/4$. With inventory $(5,5,15)$
+the two valuation types are $(4t-3,16(1-t),1)$ and its swap in the first
+two coordinates. Each type occurs three times. The witness assigns $(1,0,3)$
+to the first three agents, $(0,2,2)$ to the next two and $(2,1,2)$ to the
+last. The binding pairs are $(1,6),(2,6),(3,6)$. A search requiring score
+strictly above $t$ has $(1,\,576,\,1601,\,1727,\,4246,\,3008,\,0)$ surviving assignments
+at successive depths, with the first entry denoting the empty assignment.
+Signs of $a+b\sqrt{79}$ are decided by signed integer comparisons using
+$8t^2=27-20t$. The complete deterministic transcripts accompany the paper.
+
+\paragraph{Open questions.}
+Does every four-agent additive instance admit exact EPMMS? Existence is
+known for three agents, at most two valuation types, and bivalued
+instances~\cite{FFNP}. For a common ranking, can exact EFX coexist with a
+uniform PMMS factor strictly above $4/5$? More generally, what is the best
+achievable trade-off? Even without imposing EFX the universal ordered PMMS
+factor lies between $5/6$ and $333691/334720$ by
+Theorems~\ref{thm:ordered} and~\ref{thm:counter}. For arbitrary rankings,
+can one narrow the gap between Kurokawa's $(\sqrt{17}-1)/4$ lower
+bound~\cite{Kurokawa} and the two-type upper bound $t$? Can two valuation
+types admit a stronger guarantee than the known general lower bound?
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

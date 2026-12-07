@@ -1,0 +1,53 @@
+Build verified on 2026-12-07
+A Polynomial-Time 5/6-EPMMS Algorithm and Improved Simultaneous PMMS–EFX Guarantees
+Yuanhongde Wang  |  ORCID 0009-0002-0915-1481  |  cs.GT
+
+MANUSCRIPT   PASS
+  pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023).
+  From paper/ the final recorded build ran
+    pdflatex -halt-on-error main.tex && bibtex main && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex
+  Each exit code was 0. Across the final complete build with resolved auxiliary
+  files there were 0 errors, 0 warnings, 0 undefined references or citations,
+  0 overfull boxes and 0 underfull boxes. The PDF has 9 pages.
+  A fresh checkout of the staged files also built successfully. Its final
+  LaTeX and BibTeX logs were clean.
+  Its embedded author and title match the deposit record. The author block
+  links to the supplied ORCID. Figure 1 and its plotting source are included.
+
+LEAN   PASS
+  Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6).
+  Mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
+  From the repository root the verification command was
+    PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/EpmmsFairAllocation.lean
+  Exit 0. The 17 theorem reports in lean/verification.log match a second run
+  byte-for-byte. There were 0 warnings and 0 proof placeholders.
+  Every theorem uses exactly [propext, Classical.choice, Quot.sound].
+  The external Lake environment was used with filesystem writes restricted
+  to this checkout. Lean covers the scalar steps. The manuscript gives the
+  combinatorial proofs and the verifier exhausts the finite instances.
+
+EXACT REPLAY   PASS
+  Python 3.12.3, g++ 13.3.0, C++17, OPENBLAS_NUM_THREADS=1.
+    ./scripts/reproduce.sh > .build/final-results.txt
+    diff -u scripts/results.txt .build/final-results.txt
+  Both exit codes were 0. A separate comparison against the read-only
+  probe's results.txt also returned 0.
+  4,390 ordered profiles and 600 seeded general profiles with certificates.
+  24,200 three-agent and 78,650 four-agent profiles in the three-type library.
+  Five fixed three-agent optima and the published six-agent bound reproduced.
+  For the 13-good strict ranking, 1,594,323 labeled allocations, one maximizer,
+  masks (3457, 4166, 568), score 333691/334720. A second calculation reading
+  the manuscript table used meet-in-the-middle subset sums and a ternary
+  traversal. It also found one allocation at the bound and zero above it.
+
+METADATA   PASS
+  CITATION.cff validated against the CFF 1.2.0 schema. The preprint citation,
+  Zenodo metadata and manuscript use the same title, author and ORCID.
+  Zenodo metadata specifies publication/preprint and cc-by-4.0.
+  MIT for code and CC BY 4.0 for the paper. Zenodo deposit pending.
+  Correspondence is a local draft in docs/author_email_draft.md.
+
+SHA-256 OF DELIVERED ARTIFACTS
+  fa430c8b5c5106fc4f20367164fb8e5cd84259efb6543ce792febdbb8d4aab4a  paper/main.pdf
+  5dd4616b9c1117d6357e3e576ae877742d89ac48d84872d21225794f95e01705  scripts/results.txt
+  319fa3a2ed03ec8d2788be39baa484a7663d1ed8704500d859c4656bfef75d2f  lean/verification.log

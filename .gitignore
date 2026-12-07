@@ -1,0 +1,9 @@
+.build/
+.lake/
+__pycache__/
+scripts/.build.*/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

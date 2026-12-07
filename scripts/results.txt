@@ -1,0 +1,26 @@
+Exact algorithm checks: 4390 ordered profiles; 600 general profiles with certificates.
+Certified analytic factors (PMMS, EFX): (5/6, 14/15) and (80/97, 19/20).
+General additive EPMMS: 5/6 > 2*(sqrt(2)-1), since (17/12)^2 - 2 = 1/144.
+Published six-agent bound: strict survivors by depth [1, 576, 1601, 1727, 4246, 3008, 0]; binding pairs [(1, 6), (2, 6), (3, 6)].
+n=3, m=6..10, inventories=110, valuation multisets x inventories=24200, profiles without exact PMMS=0
+n=4, m=6..10, inventories=110, valuation multisets x inventories=78650, profiles without exact PMMS=0
+Feldman-Nissan Thm 5.1: m=15, allocations=14348907, optimum=31873/31874, maximizers=4, exact allocations=0, witness masks= 4746 3364 24657
+  agent 1 own=63746, shares in opponent order= 63706 63748
+  agent 2 own=63700, shares in opponent order= 63701 63605
+  agent 3 own=63701, shares in opponent order= 63682 63696
+Strict common ranking: m=12, allocations=531441, optimum=168158/168653, maximizers=2, exact allocations=0, witness masks= 28 2528 1539
+  agent 1 own=336696, shares in opponent order= 336669 326633
+  agent 2 own=334977, shares in opponent order= 333996 332009
+  agent 3 own=336316, shares in opponent order= 328364 337306
+Strict common ranking: m=13, allocations=1594323, optimum=333691/334720, maximizers=1, exact allocations=0, witness masks= 3457 4166 568
+  agent 1 own=344495, shares in opponent order= 342391 326066
+  agent 2 own=336155, shares in opponent order= 327195 336162
+  agent 3 own=333691, shares in opponent order= 334720 330557
+Shifted nine-good seed: m=13, allocations=1594323, optimum=479/480, maximizers=12, exact allocations=0, witness masks= 708 6410 1073
+  agent 1 own=1553, shares in opponent order= 1531 1553
+  agent 2 own=2580, shares in opponent order= 2571 2560
+  agent 3 own=3353, shares in opponent order= 3255 3360
+Nine-good unrestricted: m=9, allocations=19683, optimum=87151/88293, maximizers=1, exact allocations=0, witness masks= 96 148 267
+  agent 1 own=348604, shares in opponent order= 293520 353172
+  agent 2 own=343831, shares in opponent order= 343831 321419
+  agent 3 own=348360, shares in opponent order= 321428 343794

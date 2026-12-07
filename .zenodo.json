@@ -1,0 +1,13 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "title": "A Polynomial-Time 5/6-EPMMS Algorithm and Improved Simultaneous PMMS–EFX Guarantees",
+  "creators": [
+    {"name": "Wang, Yuanhongde", "orcid": "0009-0002-0915-1481"}
+  ],
+  "publication_date": "2026-12-07",
+  "description": "A polynomial-time 5/6-EPMMS allocation algorithm for nonnegative additive goods, with explicit epistemic certificates. Under identical rankings it yields a simultaneous PMMS–EFX trade-off. Exact enumeration gives a three-agent strict-common-ranking instance on 13 goods with optimum 333691/334720. The manuscript is licensed under CC BY 4.0 and the accompanying software under MIT.",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["cs.GT", "fair division", "pairwise maximin share", "epistemic fairness", "EFX"]
+}
