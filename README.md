@@ -4,7 +4,9 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24930288.svg)](https://doi.org/10.5281/zenodo.24930288)
 
-[Read the paper](paper/main.pdf) · [Build and verification record](BUILD_STATUS.txt) · [Citation metadata](CITATION.cff)
+[Read the paper](paper/main.pdf) · [End-to-end Lean 4 audit](lean/END_TO_END_AUDIT.md) · [Lean 4 proof](lean/EndToEnd.lean) · [Build and verification record](BUILD_STATUS.txt) · [Citation metadata](CITATION.cff)
+
+> **End-to-End Lean 4.33.1 + Mathlib Verification:** [EndToEnd.lean](lean/EndToEnd.lean) (`1,745` lines, `74` theorems + `10` algorithm defs) formalizes finite additive valuations, complete allocations, `PMMS`, `EPMMS`, `EpistemicEFX`, and the constructive allocation algorithm, proving **all 7 numbered results** (Theorems 1–6 across $\beta \in [14/15, 1]$ plus Theorem 7 exact 13-good unique optimum $333691/334720$ pruning certificate) with `-DwarningAsError=true`, zero `sorry`, and standard axioms only. See [END_TO_END_AUDIT.md](lean/END_TO_END_AUDIT.md) and [end_to_end_verification.log](lean/end_to_end_verification.log).
 
 For indivisible goods with nonnegative additive values, the algorithm constructs a 5/6-EPMMS allocation in polynomial time. Each agent receives a partition of the goods that certifies every comparison for both EPMMS and epistemic EFX. This improves the existence bound of 2(√2 − 1).
 
